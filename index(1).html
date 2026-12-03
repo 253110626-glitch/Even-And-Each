@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Every and Each</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful classroom quiz show, loud but easy to read
+   IDEA a quiz-show stage with two mascots: Every, a trio that moves as one group, and Each, a single character checking things one by one with a magnifier
+   PICTURE the stage itself: mascots either side of a chunky question card that reacts to every answer
+   COLOUR sunflower ground with halftone dots, ink, coral for every, cobalt for each, green and red only for right and wrong
+   TYPE Baloo 2 800 for titles, numbers and buttons; Nunito for text
+   LAYOUT laptop: score bar on top, mascots left and right of the card; phone: bar, both mascots small side by side, card full width */
+:root{color-scheme:light;--sol:#ffd23f;--sol2:#f2b705;--ink:#1b1530;--ev:#ff6b35;--ea:#2f5bff;--ok:#12b76a;--no:#e5383b;--papel:#fff;--hueso:#fff7dc}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--papel)}
+body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.escena{background:var(--sol) radial-gradient(circle,var(--sol2) 1.6px,transparent 2.2px) 0 0/22px 22px;padding:22px max(16px,4vw) 46px}
+.barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;max-width:1180px;margin:0 auto 14px}
+h1{font:800 clamp(36px,5.4vw,56px)/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+.marc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative}
+.pill{display:flex;align-items:baseline;gap:8px;background:var(--papel);border:3px solid var(--ink);border-radius:999px;padding:3px 16px;box-shadow:0 4px 0 var(--ink);white-space:nowrap;font-weight:700}
+.pill b{font:800 26px/1.15 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums}
+.pill[hidden]{display:none}
+.racha{background:var(--ink);color:var(--sol)}
+.racha.pop{animation:pop .45s}
+.vidas{display:flex;gap:3px}
+.vidas svg{width:30px;height:28px;overflow:visible}
+.vidas .lleno{fill:var(--no);stroke:var(--ink);stroke-width:2}
+.vidas .vacio{fill:var(--papel);stroke:var(--ink);stroke-width:2;opacity:.4}
+.vidas .rompe{animation:rompe .7s}
+.flota{position:absolute;left:0;top:-16px;background:var(--ok);color:#fff;border:3px solid var(--ink);border-radius:999px;padding:0 12px;font:800 22px/1.3 "Baloo 2",sans-serif;animation:flota 1s forwards;pointer-events:none}
+.pista{display:flex;flex-wrap:wrap;gap:8px 20px;max-width:1180px;margin:0 auto 20px}
+.grupo{display:flex;flex-wrap:wrap;gap:6px}
+.pt{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--ink);background:var(--papel);display:grid;place-items:center;font:800 12px/1 sans-serif;color:#fff}
+.pt.si{background:var(--ok)}
+.pt.no{background:var(--no)}
+.pt.ac{background:var(--ink);animation:late 1.2s ease-in-out infinite}
+.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,660px) minmax(0,1fr);grid-template-areas:"ev card ea";gap:18px;align-items:end;max-width:1180px;margin:0 auto}
+.masc{display:flex;flex-direction:column;align-items:center}
+.masc.ev{grid-area:ev}
+.masc.ea{grid-area:ea}
+.masc svg{width:100%;max-width:240px;height:auto;overflow:visible}
+.globo{position:relative;background:var(--papel);border:3px solid var(--ink);border-radius:16px;padding:6px 14px;font-weight:800;font-size:15px;text-align:center;margin-bottom:16px;max-width:220px}
+.globo::after{content:"";position:absolute;bottom:-10px;left:50%;width:16px;height:16px;background:var(--papel);border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.cuerpo{transform-box:fill-box;transform-origin:50% 100%;animation:respira 2.6s ease-in-out infinite}
+.feliz .cuerpo{animation:salta .55s ease-out 2}
+.triste .cuerpo{animation:none;transform:translateY(5px) scaleY(.93)}
+.mira .cuerpo{animation:mira .5s ease-in-out}
+.bt{display:none}
+.triste .bf{display:none}
+.triste .bt{display:inline}
+.tarjeta{grid-area:card;position:relative;background:var(--papel);border:3px solid var(--ink);border-radius:26px;box-shadow:0 9px 0 var(--ink);padding:clamp(18px,3.5vw,30px);min-height:470px}
+.tarjeta.tiembla{animation:tiembla .45s}
+.entra{animation:entra .38s ease-out}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px}
+.chip{background:var(--ink);color:var(--sol);border-radius:999px;padding:2px 12px;font:800 15px/1.6 "Baloo 2",sans-serif}
+.rt{font:800 clamp(25px,4vw,32px)/1.1 "Baloo 2",sans-serif;margin:10px 0 4px}
+.ins{margin-bottom:6px}
+.tiempo{display:flex;align-items:center;gap:10px;margin:12px 0 4px}
+.reloj{flex:1;height:16px;border:3px solid var(--ink);border-radius:99px;background:var(--hueso);overflow:hidden}
+.reloj i{display:block;height:100%;width:100%;background:var(--ok);transition:width .1s linear}
+.reloj.poco i{background:var(--no)}
+.tiempo b{font:800 22px/1 "Baloo 2",sans-serif;width:2.2em;text-align:right;font-variant-numeric:tabular-nums}
+.frase{font:800 clamp(24px,4.4vw,36px)/1.3 "Baloo 2",sans-serif;margin:22px 0 26px;text-wrap:balance}
+.hueco{display:inline-block;min-width:4.4em;border-bottom:5px dashed var(--ink);text-align:center;padding:0 .2em;margin:0 .1em}
+.hueco.lleno{border-bottom-style:solid;background:var(--sol);border-radius:10px 10px 0 0;animation:pop .4s}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ops.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.op{position:relative;font:800 23px/1.1 "Baloo 2",sans-serif;min-height:68px;border:3px solid var(--ink);border-radius:18px;background:var(--papel);box-shadow:0 6px 0 var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:10px;transition:transform .08s,box-shadow .08s}
+.op:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 9px 0 var(--ink)}
+.op:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.op[data-v="every"]{background:var(--ev)}
+.op[data-v="each"]{background:var(--ea);color:#fff}
+.op[data-v="both"]{background:linear-gradient(90deg,var(--ev) 50%,var(--ea) 50%)}
+.op[data-v="both"] .et{background:var(--papel);color:var(--ink);border:2.5px solid var(--ink);border-radius:999px;padding:0 12px;white-space:nowrap}
+.op kbd{position:absolute;top:6px;left:8px;font:800 12px/1.4 Nunito,sans-serif;background:var(--papel);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:0 5px}
+.op:disabled{cursor:default;transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+.op:disabled kbd{display:none}
+.op:disabled:not(.bien):not(.mal){opacity:.4}
+.op.bien{background:var(--ok);color:#fff;animation:pop .4s}
+.op.mal{background:var(--no);color:#fff;text-decoration:line-through}
+.op.bien::after,.op.mal::after{position:absolute;top:-14px;right:-12px;width:34px;height:34px;border-radius:50%;background:var(--papel);border:3px solid var(--ink);display:grid;place-items:center;font-size:19px;text-decoration:none}
+.op.bien::after{content:"✓";color:var(--ok)}
+.op.mal::after{content:"✗";color:var(--no)}
+button:focus-visible{outline:4px solid var(--ea);outline-offset:3px}
+.zona{min-height:74px;border:3px dashed var(--ink);border-radius:16px;background:var(--hueso);padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 16px}
+.zona.bien{border:3px solid var(--ok);background:#dcf6e9}
+.zona.mal{border:3px solid var(--no);background:#fde3e3}
+.vacia{font-weight:700;padding:0 6px}
+.fichas{display:flex;flex-wrap:wrap;gap:10px;min-height:52px}
+.ficha{font:800 21px/1 "Baloo 2",sans-serif;min-height:50px;padding:8px 16px 5px;border:3px solid var(--ink);border-radius:14px;background:var(--papel);box-shadow:0 4px 0 var(--ink);cursor:pointer;animation:pop .25s}
+.ficha:hover:not(:disabled){transform:translateY(-2px)}
+.ficha:disabled{cursor:default}
+.ficha.wev{background:var(--ev)}
+.ficha.wea{background:var(--ea);color:#fff}
+.fb{margin-top:26px;border:3px solid var(--ink);border-radius:18px;padding:14px 20px 16px}
+.fb.si{background:#dcf6e9;border-color:var(--ok)}
+.fb.no{background:#fde3e3;border-color:var(--no)}
+.fb h3{margin:0;font:800 27px/1.2 "Baloo 2",sans-serif}
+.fb .pts{font-weight:800}
+.en{font:800 20px/1.35 "Baloo 2",sans-serif;margin:8px 0 2px}
+.lbl{font:700 16px Nunito,sans-serif}
+.acc{display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{font:800 20px/1 "Baloo 2",sans-serif;min-height:54px;padding:10px 26px 7px;border:3px solid var(--ink);border-radius:16px;background:var(--ea);color:#fff;box-shadow:0 6px 0 var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 0 var(--ink)}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--ink)}
+.btn.sec{background:var(--papel);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.num{width:88px;height:88px;border-radius:50%;border:4px solid var(--ink);display:grid;place-items:center;font:800 52px/1 "Baloo 2",sans-serif;box-shadow:0 6px 0 var(--ink);margin-bottom:14px;animation:gira .6s ease-out}
+.n0{background:var(--ev)}
+.n1{background:var(--ea);color:#fff}
+.n2{background:var(--ok);color:#fff}
+.ejemplo{font:800 22px/1.3 "Baloo 2",sans-serif;background:var(--hueso);border:3px dashed var(--ink);border-radius:14px;padding:12px 16px;margin:16px 0}
+.datos{display:flex;flex-wrap:wrap;gap:8px}
+.datos span{border:2.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-weight:800}
+.estrellas{display:flex;gap:8px;margin:6px 0 4px}
+.estrellas svg{width:56px;height:56px;fill:var(--hueso);stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round}
+.estrellas .llena{fill:var(--sol);animation:pop .5s both}
+.gran{font:800 clamp(64px,13vw,92px)/1 "Baloo 2",sans-serif;font-variant-numeric:tabular-nums;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:10px;margin:20px 0 14px}
+.stats>div{border:3px solid var(--ink);border-radius:16px;padding:8px 14px;background:var(--hueso);font-weight:700}
+.stats b{display:block;font:800 28px/1.2 "Baloo 2",sans-serif;white-space:nowrap}
+.msj{font-size:19px;font-weight:700}
+.sub{font:800 23px/1.2 "Baloo 2",sans-serif;margin:24px 0 8px}
+.fallos{padding-left:1.3em;margin:0}
+.fallos li{margin-bottom:14px}
+.conf{position:absolute;width:10px;height:15px;border-radius:3px;pointer-events:none;z-index:5;animation:conf 1s cubic-bezier(.2,.7,.4,1) forwards}
+.repaso{max-width:1180px;margin:0 auto;padding:44px max(16px,4vw) 64px}
+.repaso h2{font:800 clamp(28px,4vw,38px)/1.1 "Baloo 2",sans-serif;margin:0 0 10px}
+.repaso>p{max-width:70ch;margin:0 0 40px}
+.reglas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:18px}
+.regla{background:var(--hueso);border:3px solid var(--ink);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{font:800 16px/1 "Baloo 2",sans-serif;padding:6px 12px 3px;border-radius:999px;border:2.5px solid var(--ink)}
+.tag.ev{background:var(--ev)}
+.tag.ea{background:var(--ea);color:#fff}
+.regla h3{font:800 22px/1.2 "Baloo 2",sans-serif;margin:0 0 6px}
+.regla p{margin:0}
+.ej{display:grid;gap:4px;margin-top:12px;font-weight:800}
+.ej .s::before{content:"✓ ";color:var(--ok)}
+.ej .n::before{content:"✗ ";color:var(--no)}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes entra{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes tiembla{0%,100%{transform:translateX(0)}20%{transform:translateX(-12px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes salta{0%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(0) scale(1.1,.88)}60%{transform:translateY(-30px) scale(.94,1.06)}}
+@keyframes respira{0%,100%{transform:scale(1)}50%{transform:scale(1.03,.97)}}
+@keyframes mira{50%{transform:rotate(-7deg) translateY(-8px)}}
+@keyframes rompe{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-14deg)}100%{transform:scale(1)}}
+@keyframes flota{from{transform:translateY(0);opacity:1}to{transform:translateY(-46px);opacity:0}}
+@keyframes late{50%{transform:scale(1.35)}}
+@keyframes gira{from{transform:rotate(-200deg) scale(.4)}to{transform:none}}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:1}50%{transform:translate(calc(var(--x)*.7),var(--y)) rotate(calc(var(--r)*.5));opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 170px)) rotate(var(--r));opacity:0}}
+@media(max-width:900px){.ring{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"ev ea" "card card";gap:10px 14px}.masc svg{max-width:160px}.globo{font-size:14px;margin-bottom:10px}}
+@media(max-width:560px){.op kbd{display:none}.op[data-v="both"] .et{padding:0 7px;font-size:18px}.op{font-size:20px;min-height:60px;padding:8px 4px}.ops{gap:10px}.masc svg{max-width:120px}.globo{display:none}.pill{padding:2px 12px}.pill b{font-size:22px}.vidas svg{width:24px;height:22px}.tarjeta{min-height:0}.acc .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.escena{background:#fff}.masc,.marc,.pista{display:none}.ring{display:block}.regla,.tarjeta{break-inside:avoid;box-shadow:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="gEv" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffa27c"/><stop offset=".55" stop-color="#ff6b35"/><stop offset="1" stop-color="#cf4318"/></radialGradient>
+<radialGradient id="gEa" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#7d96ff"/><stop offset=".55" stop-color="#2f5bff"/><stop offset="1" stop-color="#1a38c4"/></radialGradient>
+</defs></svg>
+<div class="escena">
+  <header class="barra">
+    <h1>Every and Each</h1>
+    <div class="marc" id="marc">
+      <div class="pill">Puntos <b id="pts">0</b></div>
+      <div class="pill racha" id="rachaP" hidden>Racha <b id="racha">×2</b></div>
+      <div class="vidas" id="vidas" role="img" aria-label="Vidas"></div>
+      <div class="pill">Récord <b id="rec">0</b></div>
+    </div>
+  </header>
+  <div class="pista" id="pista"></div>
+  <div class="ring">
+    <div class="masc ev" id="mEv"><div class="globo">Yo veo al grupo completo.</div></div>
+    <section class="tarjeta" id="tarjeta" aria-label="Juego"></section>
+    <div class="masc ea" id="mEa"><div class="globo">Yo reviso uno por uno.</div></div>
+  </div>
+</div>
+
+<main class="repaso">
+  <h2>Cómo se juega</h2>
+  <p>Son 3 rondas. Hay 17 preguntas en total y empiezas con 5 vidas, pero cada error te quita 1 y la racha de aciertos seguidos suma hasta 100 puntos extra por pregunta. Si respondes rápido, cada segundo que sobra en el reloj vale 5 puntos. Si prefieres jugar sin prisa, apágalo al empezar la ronda. Con teclado, las teclas 1 a 3 eligen y Enter avanza.</p>
+
+  <h2>Repaso de reglas</h2>
+  <div class="reglas">
+    <div class="regla">
+      <div class="tags"><span class="tag ev">every</span><span class="tag ea">each</span></div>
+      <h3>Sustantivo y verbo en singular</h3>
+      <p>Every y each van con sustantivo singular. El verbo también. Aunque la frase hable de 30 alumnos, se arma como si fuera 1 solo.</p>
+      <div class="ej"><span class="s">Every student has a locker.</span><span class="s">Each student has a locker.</span><span class="n">Every students have a locker.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ea">each</span></div>
+      <h3>Con dos cosas solo va each</h3>
+      <p>Each sirve desde 2. Every mira al grupo completo de 3 o más, así que con las manos, los ojos o los padres de una persona siempre gana each.</p>
+      <div class="ej"><span class="s">She has a ring on each hand.</span><span class="n">She has a ring on every hand.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ea">each of</span><span class="tag ev">every one of</span></div>
+      <h3>Antes de of</h3>
+      <p>Each of funciona directo, como en each of the 11 players. Every of no existe. Agrega one.</p>
+      <div class="ej"><span class="s">Each of the players got a medal.</span><span class="s">Every one of the players got a medal.</span><span class="n">Every of the players got a medal.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ea">each</span></div>
+      <h3>Each puede ir sin sustantivo</h3>
+      <p>Each puede quedarse solo, al final de la frase o justo después de un sujeto plural como they, mientras que every siempre necesita un sustantivo detrás. Se dice 5 dollars each.</p>
+      <div class="ej"><span class="s">They each got a prize.</span><span class="s">The tickets cost 5 dollars each.</span><span class="n">The tickets cost 5 dollars every.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ev">every</span></div>
+      <h3>Frecuencia con número u other</h3>
+      <p>Para frecuencia, every: every 2 hours, every other day. Every other es uno sí y uno no.</p>
+      <div class="ej"><span class="s">The bus leaves every 20 minutes.</span><span class="s">I go to the gym every other day.</span><span class="n">I go to the gym each other day.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ev">every</span></div>
+      <h3>Almost, nearly y single piden every</h3>
+      <p>Almost every y nearly every son fijas, igual que every single. Con each, no.</p>
+      <div class="ej"><span class="s">Almost every house has a garden.</span><span class="s">Every single person laughed.</span><span class="n">Nearly each family has a dog.</span></div>
+    </div>
+    <div class="regla">
+      <div class="tags"><span class="tag ev">every</span><span class="tag ea">each and every</span></div>
+      <h3>Ideas abstractas y énfasis</h3>
+      <p>Con reason o chance va every. Para insistir en que nadie queda fuera existe la frase fija each and every, que en un grupo de 40 alumnos los nombra a todos sin excepción.</p>
+      <div class="ej"><span class="s">We have every reason to celebrate.</span><span class="s">Each and every one of you did a great job.</span><span class="n">We have each reason to celebrate.</span></div>
+    </div>
+  </div>
+</main>
+<script>
+{
+const R1=[
+["She wore a ring on ___ hand.","each","Una persona tiene 2 manos. Con 2 cosas solo se usa each."],
+["I go to the gym ___ other day.","every","Every other significa uno sí y uno no. Con each no se forma."],
+["___ of the players received a medal.","each","Antes de of va each. Every of no existe; se diría every one of."],
+["The bus leaves ___ 20 minutes.","every","Para intervalos con número se usa every: every 20 minutes."],
+["The tickets cost five dollars ___.","each","Each puede ir solo al final de la frase. Every siempre necesita un sustantivo."],
+["___ student must show an ID at the entrance.","both","Las 2 funcionan con sustantivo singular. Each piensa en cada alumno por separado y every en todos juntos."],
+["Almost ___ house on this street has a garden.","every","Almost y nearly solo se combinan con every."],
+["There are two doors, and ___ one is locked.","each","Son 2 puertas. Every pide 3 o más."],
+["We have ___ reason to believe him.","every","Con palabras abstractas como reason o chance se usa every."],
+["The teacher gave ___ of us a different task.","each","Each of us es correcto. Every of us no existe."],
+["My parents ___ have a car.","each","Each puede ir después de un sujeto plural: my parents each have."],
+["___ single person in the room laughed.","every","Every single es la forma fija para dar énfasis."],
+["___ time I call her, she is busy.","both","Every time y each time son correctas. Every time es la más común."],
+["___ team has eleven players on the field.","both","Sustantivo singular y verbo singular: aceptan las 2."],
+["___ and every one of you did a great job.","each","Each and every es una frase fija de énfasis."],
+["The two sisters ___ got a present.","each","Son 2 hermanas y each va después del sujeto."],
+["The Olympics take place ___ four years.","every","Frecuencia con número: every four years."],
+["Write your name on ___ page of the exam.","both","Con page en singular sirve cualquiera de las 2."],
+["In this game, ___ player starts with five lives.","both","Every player y each player son correctas aquí."]
+];
+const R2=[
+["Every students have a locker.",false,"Every student has a locker.","Después de every va sustantivo singular y verbo singular."],
+["Each of the boys has a bike.",true,"","Each of lleva sustantivo plural, pero el verbo va en singular: has."],
+["She has a tattoo on every arm.",false,"She has a tattoo on each arm.","Son 2 brazos. Con 2 cosas solo va each."],
+["Every of the employees got a bonus.",false,"Every one of the employees got a bonus.","Every of no existe. Se dice every one of o each of."],
+["They each have their own room.",true,"","Each puede ir después de un sujeto plural."],
+["I visit my grandma each other week.",false,"I visit my grandma every other week.","Uno sí y uno no se dice every other."],
+["Nearly each family in town has a dog.",false,"Nearly every family in town has a dog.","Nearly y almost solo van con every."],
+["Each child in the photo is smiling.",true,"","Each con sustantivo singular y verbo singular."],
+["The apples cost a dollar every.",false,"The apples cost a dollar each.","Al final de la frase solo puede ir each. Every necesita sustantivo."],
+["Every one of the answers is correct.",true,"","Every one of es la forma correcta de juntar every con of."],
+["Each of the students are ready.",false,"Each of the students is ready.","El verbo concuerda con each, que es singular: is."],
+["The meeting happens every two weeks.",true,"","Frecuencia con número: every two weeks."],
+["We have each reason to be proud.",false,"We have every reason to be proud.","Con reason se usa every: every reason."]
+];
+const R3=[
+["Each of the kids has a ticket",[],"Each of va con plural y el verbo queda en singular."],
+["The bus comes every ten minutes",["every ten minutes the bus comes"],"Frecuencia con número: every ten minutes."],
+["They each got a gold medal",[],"Each va justo después del sujeto plural."],
+["I check my phone every single hour",["every single hour i check my phone"],"Every single da énfasis y nunca se forma con each."],
+["She wears a ring on each hand",["on each hand she wears a ring"],"Son 2 manos, así que va each."],
+["Every one of the songs is great",[],"Every one of lleva plural y el verbo en singular."],
+["We meet every other Friday",["every other friday we meet"],"Every other significa uno sí y uno no."],
+["Each and every player matters",[],"Each and every es una frase fija de énfasis."]
+];
+const RONDAS=[
+{t:"Every, each or both",ins:"Elige la palabra que completa la oración. Si las 2 funcionan, elige 'both'.",k:6,s:20,ej:"___ student has a book."},
+{t:"¿Correcta o incorrecta?",ins:"Lee la oración y decide si está bien escrita.",k:6,s:20,ej:"Every students have a book."},
+{t:"Ordena la oración",ins:"Toca las palabras en orden. Para regresar una palabra, tócala arriba.",k:5,s:35,ej:"each  of  the  kids  has  a  ticket"}
+];
+const VIDAS=5,TOTAL=17,ETQ={every:"every",each:"each",both:"both"};
+const BIEN=["¡Correcto!","¡Excelente!","¡Perfecto!","¡Así se hace!"],MAL=["¡Ups!","Casi...","No era esa."];
+const DICE={every:"Yo veo al grupo completo.",each:"Yo reviso uno por uno."};
+const SIBIEN=["¡Eso!","¡Bien hecho!","¡Qué nivel!"],SIMAL=["Uy...","Revisa la regla.","La próxima sale."];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"}[c]));
+const mezcla=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const azar=a=>a[Math.floor(Math.random()*a.length)];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const palabras=i=>R3[i][0].split(" ");
+const ver=(w,k)=>k===0&&w!=="I"?w.toLowerCase():w;
+const quieto=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let S=null,rec=0,mostrado=0;
+try{rec=Number(localStorage.getItem("everyEachRecord"))||0}catch(e){}
+
+const INK="#1b1530";
+function cuerpo(x,y,r,g,d,extra){
+  const e=r*.3,o=r*.12;
+  const ojo=s=>`<circle cx="${x+s*e}" cy="${y-o}" r="${r*.18}" fill="#fff" stroke="${INK}" stroke-width="2.5"/><circle cx="${x+s*e+r*.04}" cy="${y-o+r*.03}" r="${r*.085}" fill="${INK}"/>`;
+  return `<g class="cuerpo" style="animation-delay:${d}s">${extra||""}<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${g})" stroke="${INK}" stroke-width="3"/>`+
+  `<ellipse cx="${x-r*.38}" cy="${y-r*.5}" rx="${r*.26}" ry="${r*.14}" fill="#fff" opacity=".45" transform="rotate(-32 ${x-r*.38} ${y-r*.5})"/>`+
+  ojo(-1)+ojo(1)+`<ellipse cx="${x-r*.55}" cy="${y+r*.2}" rx="${r*.13}" ry="${r*.08}" fill="#ff9fb4" opacity=".85"/><ellipse cx="${x+r*.55}" cy="${y+r*.2}" rx="${r*.13}" ry="${r*.08}" fill="#ff9fb4" opacity=".85"/>`+
+  `<path class="bf" d="M${x-r*.22} ${y+r*.2} Q${x} ${y+r*.5} ${x+r*.22} ${y+r*.2}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>`+
+  `<path class="bt" d="M${x-r*.2} ${y+r*.4} Q${x} ${y+r*.2} ${x+r*.2} ${y+r*.4}" fill="none" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/></g>`;
+}
+const letrero=(x,txt,col)=>`<g transform="translate(${x} 214)"><rect x="-48" y="-18" width="96" height="36" rx="18" fill="${INK}"/><text y="8" text-anchor="middle" font-family="'Baloo 2',sans-serif" font-weight="800" font-size="25" fill="${col}">${txt}</text></g>`;
+$("mEv").insertAdjacentHTML("beforeend",`<svg viewBox="0 0 240 236" role="img" aria-label="Every: un grupo de tres que se mueve junto"><ellipse cx="120" cy="193" rx="112" ry="9" fill="${INK}" opacity=".2"/>${cuerpo(60,148,42,"gEv",.15)}${cuerpo(180,148,42,"gEv",.3)}${cuerpo(120,126,50,"gEv",0)}${letrero(120,"every","#ffd23f")}</svg>`);
+const lupa=`<line x1="158" y1="132" x2="179" y2="106" stroke="${INK}" stroke-width="11" stroke-linecap="round"/><circle cx="196" cy="86" r="26" fill="#e9efff" stroke="${INK}" stroke-width="7"/><path d="M183 79q6-9 15-7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+$("mEa").insertAdjacentHTML("beforeend",`<svg viewBox="0 0 240 236" role="img" aria-label="Each: un personaje que revisa uno por uno con su lupa"><ellipse cx="110" cy="195" rx="64" ry="9" fill="${INK}" opacity=".2"/>${cuerpo(110,128,62,"gEa",.2,lupa)}${letrero(110,"each","#fff")}</svg>`);
+
+const act=()=>S.plan[S.pos];
+function fichas(){
+  const c=act();S.placed=[];S.tiles=[];
+  if(!c||c.r!==2)return;
+  const n=palabras(c.i).length;let o;
+  do{o=mezcla([...Array(n).keys()])}while(o.every((v,k)=>v===k));
+  S.tiles=o;
+}
+function nuevo(){
+  const plan=[],reloj=S?S.reloj:true;
+  [R1,R2,R3].forEach((b,r)=>mezcla(b.map((_,i)=>i)).slice(0,RONDAS[r].k).forEach(i=>plan.push({r,i})));
+  S={plan,pos:0,score:0,streak:0,best:0,lives:VIDAS,res:[],fallos:[],ans:null,intro:true,fin:false,tiles:[],placed:[],nuevoRec:false,reloj,t0:Date.now()};
+  mostrado=0;fichas();
+}
+const llenar=(s,w)=>cap(s.replace("___",w==="both"?"every / each":w));
+function info(c){
+  if(c.r===0){const d=R1[c.i];return{cor:d[1],lbl:"Oración completa",bien:llenar(d[0],d[1]),por:d[2]}}
+  if(c.r===1){const d=R2[c.i];return{cor:d[1],lbl:d[1]?"La oración ya estaba bien":"Versión correcta",bien:d[2]||d[0],por:d[3]}}
+  const d=R3[c.i];return{cor:null,lbl:"Orden correcto",bien:d[0]+".",por:d[2]};
+}
+const restante=()=>RONDAS[act().r].s*1000-(Date.now()-S.t0);
+
+function responder(v,tiempo){
+  if(!S||S.ans||S.fin||S.intro)return;
+  const c=act(),f=info(c);let ok=false,tuya="Se acabó el tiempo";
+  if(!tiempo){
+    if(c.r<2){ok=v===f.cor;tuya=c.r===0?ETQ[v]:(v?"Correcta":"Incorrecta")}
+    else{
+      const w=palabras(c.i);if(S.placed.length<w.length)return;
+      const arm=S.placed.map(k=>w[k]).join(" ");
+      ok=[R3[c.i][0],...R3[c.i][1]].some(x=>x.toLowerCase()===arm.toLowerCase());
+      tuya=cap(arm)+".";if(ok){f.lbl="Tu oración";f.bien=tuya}
+    }
+  }
+  const a={v:tiempo?null:v,ok,tuya,...f,pts:0,bono:0,titulo:ok?azar(BIEN):tiempo?"¡Tiempo!":azar(MAL)};
+  if(ok){
+    S.streak++;S.best=Math.max(S.best,S.streak);
+    a.bono=S.reloj?Math.max(0,Math.ceil(restante()/1000))*5:0;
+    a.pts=100+Math.min(S.streak-1,5)*20+a.bono;S.score+=a.pts;
+  }else{S.streak=0;S.lives--;S.fallos.push({tuya,lbl:f.lbl,bien:f.bien,por:f.por})}
+  S.ans=a;S.res[S.pos]=ok;
+  pintar("accion");
+  efectos(a);
+}
+function siguiente(){
+  if(!S.ans)return;
+  if(S.lives<=0||S.pos===S.plan.length-1){
+    S.fin=true;
+    if(S.score>rec){rec=S.score;S.nuevoRec=true;try{localStorage.setItem("everyEachRecord",String(rec))}catch(e){}}
+    pintar("accion",true);return;
+  }
+  const antes=act().r;S.pos++;S.ans=null;fichas();
+  if(act().r!==antes)S.intro=true;else S.t0=Date.now();
+  pintar("accion",true);
+}
+
+function clase(v,cor){
+  if(!S.ans)return"";
+  if(v===cor)return" bien";
+  return v===S.ans.v?" mal":"";
+}
+function retro(){
+  const a=S.ans;
+  const linea=a.ok?`<span class="pts">+${a.pts} puntos</span>${a.bono?` (incluye ${a.bono} por rapidez)`:""}${S.streak>1?`. Racha de ${S.streak}.`:""}`:(S.lives>0?`Pierdes 1 vida. Te quedan ${S.lives}.`:"Te quedaste sin vidas.");
+  return `<div class="fb ${a.ok?"si":"no"}" role="status"><h3>${esc(a.titulo)}</h3><div>${linea}</div>${a.ok?"":`<div>Tu respuesta: ${esc(a.tuya)}</div>`}<div class="en"><span class="lbl">${esc(a.lbl)}:</span> ${esc(a.bien)}</div><div>${esc(a.por)}</div></div>`;
+}
+function tarjeta(){
+  const c=act(),R=RONDAS[c.r],inicio=S.plan.findIndex(x=>x.r===c.r);
+  if(S.intro){
+    let h=`<div class="num n${c.r}">${c.r+1}</div><div class="cab"><span class="chip">Ronda ${c.r+1} de 3</span></div><h2 class="rt">${R.t}</h2><div class="ins">${R.ins}</div><div class="ejemplo">${esc(R.ej)}</div>`;
+    h+=c.r===0?`<div class="datos"><span>17 preguntas</span><span>5 vidas</span><span>Bonus por rapidez</span></div>`:`<div class="datos"><span>${S.score} puntos</span><span>${S.lives} ${S.lives===1?"vida":"vidas"}</span></div>`;
+    return h+`<div class="acc"><button class="btn sec" data-act="reloj" aria-pressed="${S.reloj}">Reloj: ${S.reloj?"sí":"no"}</button><button class="btn" data-act="ronda">${c.r===0?"¡Jugar!":"Empezar ronda "+(c.r+1)}</button></div>`;
+  }
+  let h=`<div class="cab"><span class="chip">Ronda ${c.r+1} de 3</span><span>Pregunta ${S.pos-inicio+1} de ${R.k}</span></div><h2 class="rt">${R.t}</h2><div class="ins">${R.ins}</div>`;
+  if(S.reloj&&!S.ans)h+=`<div class="tiempo"><div class="reloj"><i></i></div><b id="seg">${R.s}</b></div>`;
+  const dis=S.ans?" disabled":"";
+  if(c.r===0){
+    const d=R1[c.i],[x,y]=d[0].split("___");
+    const w=S.ans?(d[1]==="both"?"every / each":d[1]):"";
+    h+=`<div class="frase">${esc(x)}<span class="hueco${w?" lleno":""}">${w?esc(x?w:cap(w)):"&nbsp;"}</span>${esc(y)}</div>`;
+    h+=`<div class="ops">${["every","each","both"].map((v,k)=>`<button class="op${clase(v,d[1])}" data-v="${v}"${dis}><kbd>${k+1}</kbd><span class="et">${ETQ[v]}</span></button>`).join("")}</div>`;
+  }else if(c.r===1){
+    const d=R2[c.i];
+    h+=`<div class="frase">${esc(d[0])}</div>`;
+    h+=`<div class="ops dos">${[true,false].map((v,k)=>`<button class="op${clase(v,d[1])}" data-v="${v?1:0}"${dis}><kbd>${k+1}</kbd>${v?"Correcta":"Incorrecta"}</button>`).join("")}</div>`;
+  }else{
+    const w=palabras(c.i),libres=S.tiles.filter(k=>!S.placed.includes(k));
+    const tono=k=>{const p=w[k].toLowerCase();return p==="every"?" wev":p==="each"?" wea":""};
+    const zona=S.placed.map((k,p)=>`<button class="ficha${tono(k)}" data-p="${p}"${dis}>${esc(ver(w[k],k))}</button>`).join("")||`<span class="vacia">Toca las palabras de abajo para armar la oración.</span>`;
+    h+=`<div class="zona${S.ans?(S.ans.ok?" bien":" mal"):""}" aria-label="Tu oración">${zona}</div>`;
+    h+=`<div class="fichas">${libres.map(k=>`<button class="ficha${tono(k)}" data-t="${k}"${dis}>${esc(ver(w[k],k))}</button>`).join("")}</div>`;
+    if(!S.ans)h+=`<div class="acc"><button class="btn sec" data-act="borrar"${S.placed.length?"":" disabled"}>Borrar todo</button><button class="btn" data-act="comprobar"${S.placed.length===w.length?"":" disabled"}>Comprobar</button></div>`;
+  }
+  if(S.ans)h+=retro()+`<div class="acc"><button class="btn" data-act="sig">${S.lives<=0||S.pos===S.plan.length-1?"Ver resultado":"Siguiente"}</button></div>`;
+  return h;
+}
+function final(){
+  const ac=S.res.filter(Boolean).length,p=ac/TOTAL,n=p>=.9?3:p>=.7?2:p>=.4?1:0;
+  const msj=p>=.9?"Dominas every y each. Juega otra vez para subir tu récord.":p>=.7?"Vas bien. Revisa los fallos de abajo y vuelve a jugar.":p>=.5?"Lee otra vez el repaso de reglas y repite el juego.":"Empieza por el repaso de reglas de abajo y después juega de nuevo.";
+  const est=[0,1,2].map(k=>`<svg viewBox="0 0 24 24" class="${k<n?"llena":""}" style="animation-delay:${.25+k*.25}s"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`).join("");
+  let h=`<div class="cab"><span class="chip">Fin del juego</span></div><h2 class="rt">${S.lives<=0?"Te quedaste sin vidas":"¡Terminaste las 3 rondas!"}</h2>`;
+  h+=`<div class="estrellas" role="img" aria-label="${n} de 3 estrellas">${est}</div><div class="gran" id="gran">0</div><div>puntos${S.nuevoRec?", ¡nuevo récord!":""}</div>`;
+  h+=`<div class="stats"><div><b>${ac} de ${TOTAL}</b>aciertos</div><div><b>${S.best}</b>mejor racha</div><div><b>${S.lives}</b>vidas restantes</div><div><b>${rec}</b>récord</div></div><div class="msj">${msj}</div>`;
+  if(S.fallos.length)h+=`<h3 class="sub">Para repasar</h3><ol class="fallos">${S.fallos.map(f=>`<li><div class="en"><span class="lbl">${esc(f.lbl)}:</span> ${esc(f.bien)}</div><div>Tu respuesta: ${esc(f.tuya)}</div><div>${esc(f.por)}</div></li>`).join("")}</ol>`;
+  return h+`<div class="acc"><button class="btn" data-act="otra">Jugar otra vez</button></div>`;
+}
+
+const CORAZON='<path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 4.5 6.4 4.1c2.2-.2 4.1 1.1 5.6 3.1 1.5-2 3.4-3.3 5.6-3.1 3.8.4 5.5 4.5 4 7.8C19.5 16.4 12 21 12 21z"/>';
+function contar(el,desde,meta,cb){
+  const id=(el.dataset.n=String(Number(el.dataset.n||0)+1));
+  const fija=()=>{if(el.dataset.n!==id)return;el.textContent=meta;if(cb)cb(meta)};
+  if(quieto||desde===meta){fija();return}
+  const t0=performance.now();
+  const paso=t=>{if(el.dataset.n!==id)return;const p=Math.min(1,(t-t0)/700),v=Math.round(desde+(meta-desde)*(1-(1-p)**3));el.textContent=v;if(cb)cb(v);if(p<1)requestAnimationFrame(paso)};
+  requestAnimationFrame(paso);
+  setTimeout(fija,760);
+}
+function estado(){
+  contar($("pts"),mostrado,S.score,v=>{mostrado=v});
+  $("racha").textContent="×"+S.streak;$("rachaP").hidden=S.streak<2;$("rec").textContent=rec;
+  const v=Math.max(S.lives,0);
+  $("vidas").innerHTML=Array.from({length:VIDAS},(_,k)=>`<svg viewBox="0 0 24 24" class="${k<v?"lleno":"vacio"}">${CORAZON}</svg>`).join("");
+  $("vidas").setAttribute("aria-label",`${v} de ${VIDAS} vidas`);
+  let g=-1,h="";
+  S.plan.forEach((c,k)=>{
+    if(c.r!==g){h+=(g>=0?"</div>":"")+`<div class="grupo" aria-label="Ronda ${c.r+1}">`;g=c.r}
+    const r=S.res[k];
+    h+=`<span class="pt${r===true?" si":r===false?" no":k===S.pos&&!S.fin?" ac":""}">${r===true?"✓":r===false?"✗":""}</span>`;
+  });
+  $("pista").innerHTML=h+"</div>";
+}
+function mascotas(){
+  let ev="",ea="";
+  if(S.fin){ev=ea=S.res.filter(Boolean).length/TOTAL>=.7?"feliz":""}
+  else if(S.ans){
+    const c=act();let te=true,ta=true;
+    if(c.r===0){const k=R1[c.i][1];te=k!=="each";ta=k!=="every"}
+    const m=S.ans.ok?"feliz":"triste";ev=te?m:"";ea=ta?m:"";
+  }
+  [["mEv",ev,"every"],["mEa",ea,"each"]].forEach(([id,st,w])=>{
+    const el=$(id);el.classList.remove("feliz","triste","mira");void el.offsetWidth;
+    if(st)el.classList.add(st);
+    el.querySelector(".globo").textContent=st==="feliz"?azar(SIBIEN):st==="triste"?azar(SIMAL):DICE[w];
+  });
+}
+function confeti(origen,n){
+  if(quieto)return;
+  const t=$("tarjeta"),rt=t.getBoundingClientRect(),ro=(origen||t).getBoundingClientRect();
+  const x0=ro.left+ro.width/2-rt.left,y0=ro.top+ro.height/2-rt.top;
+  const col=["#ff6b35","#2f5bff","#12b76a","#ffd23f","#1b1530"];
+  for(let k=0;k<n;k++){
+    const s=document.createElement("i");s.className="conf";
+    s.style.cssText=`left:${x0}px;top:${y0}px;background:${col[k%5]};--x:${Math.random()*360-180}px;--y:${-(Math.random()*220+50)}px;--r:${Math.random()*720-360}deg;animation-delay:${Math.random()*.1}s`;
+    t.appendChild(s);setTimeout(()=>s.remove(),1200);
+  }
+}
+function efectos(a){
+  const t=$("tarjeta");
+  if(a.ok){
+    confeti(t.querySelector(".op.bien,.zona"),30);
+    if(!quieto){const f=document.createElement("span");f.className="flota";f.textContent="+"+a.pts;$("marc").appendChild(f);setTimeout(()=>f.remove(),1000)}
+    const r=$("rachaP");r.classList.remove("pop");void r.offsetWidth;r.classList.add("pop");
+  }else{
+    t.classList.remove("tiembla");void t.offsetWidth;t.classList.add("tiembla");
+    const c=$("vidas").children[Math.max(S.lives,0)];if(c)c.classList.add("rompe");
+  }
+  const fb=t.querySelector(".fb");if(fb)fb.scrollIntoView({block:"nearest",behavior:quieto?"auto":"smooth"});
+}
+function pintar(modo,nueva){
+  estado();
+  const t=$("tarjeta");
+  t.innerHTML=`<div class="cont${nueva?" entra":""}">${S.fin?final():tarjeta()}</div>`;
+  if(modo==="accion"||nueva)mascotas();
+  let x=null;
+  if(modo==="accion")x=t.querySelector('[data-act="sig"],[data-act="ronda"],[data-act="otra"]')||t.querySelector(".op,.fichas .ficha");
+  else if(modo==="ficha")x=t.querySelector(".fichas .ficha")||t.querySelector('[data-act="comprobar"]');
+  if(x)x.focus({preventScroll:true});
+  if(nueva&&modo&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start",behavior:quieto?"auto":"smooth"});
+  if(S.fin&&nueva){
+    contar($("gran"),0,S.score);
+    if(S.res.filter(Boolean).length/TOTAL>=.7)setTimeout(()=>confeti($("gran"),60),300);
+  }
+}
+function tic(){
+  if(!S||S.fin||S.intro||S.ans||!S.reloj||document.hidden)return;
+  const lim=RONDAS[act().r].s*1000,rest=restante();
+  const b=document.querySelector(".reloj i");
+  if(b){b.style.width=Math.max(0,rest/lim*100)+"%";b.parentElement.classList.toggle("poco",rest<5000)}
+  const n=$("seg");if(n)n.textContent=Math.max(0,Math.ceil(rest/1000));
+  if(rest<=0)responder(null,true);
+}
+let pausa=0;
+document.addEventListener("visibilitychange",()=>{
+  if(!S)return;
+  if(document.hidden)pausa=Date.now();
+  else if(pausa){S.t0+=Date.now()-pausa;pausa=0}
+});
+
+$("tarjeta").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.v!==undefined){responder(d.v==="1"?true:d.v==="0"?false:d.v);return}
+  if(d.t!==undefined){S.placed.push(Number(d.t));pintar("ficha");return}
+  if(d.p!==undefined){S.placed.splice(Number(d.p),1);pintar("ficha");return}
+  if(d.act==="borrar"){S.placed=[];pintar("ficha")}
+  else if(d.act==="comprobar")responder();
+  else if(d.act==="sig")siguiente();
+  else if(d.act==="ronda"){S.intro=false;S.t0=Date.now();pintar("accion",true)}
+  else if(d.act==="reloj"){S.reloj=!S.reloj;pintar();$("tarjeta").querySelector('[data-act="reloj"]').focus()}
+  else if(d.act==="otra"){nuevo();pintar("accion",true)}
+});
+$("tarjeta").addEventListener("mouseover",e=>{
+  const b=e.target.closest(".op:not(:disabled)"),v=b?b.dataset.v:"";
+  $("mEv").classList.toggle("mira",v==="every"||v==="both");
+  $("mEa").classList.toggle("mira",v==="each"||v==="both");
+});
+$("tarjeta").addEventListener("mouseleave",()=>{$("mEv").classList.remove("mira");$("mEa").classList.remove("mira")});
+document.addEventListener("keydown",e=>{
+  if(!S||S.fin||e.altKey||e.ctrlKey||e.metaKey)return;
+  const c=act();
+  if(e.key==="Enter"){
+    if(S.intro){if(e.target.dataset&&e.target.dataset.act==="reloj")return;S.intro=false;S.t0=Date.now();pintar("accion",true);e.preventDefault()}
+    else if(S.ans){siguiente();e.preventDefault()}
+    else if(c.r===2&&S.placed.length===palabras(c.i).length){responder();e.preventDefault()}
+    return;
+  }
+  if(S.ans||S.intro)return;
+  if(c.r===0){const m={"1":"every","2":"each","3":"both"}[e.key];if(m)responder(m)}
+  else if(c.r===1){if(e.key==="1")responder(true);else if(e.key==="2")responder(false)}
+  else if(e.key==="Backspace"&&S.placed.length){S.placed.pop();pintar("ficha");e.preventDefault()}
+});
+
+function start(d){
+  if(d&&Array.isArray(d.plan)&&d.plan.length===TOTAL){S=d;S.t0=Date.now();mostrado=S.score}else nuevo();
+  pintar(null,true);
+  setInterval(tic,100);
+}
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
