@@ -168,6 +168,7 @@ button:focus-visible{outline:4px solid var(--ea);outline-offset:3px}
 @keyframes lanza{0%{transform:rotate(0)}35%{transform:rotate(-55deg)}100%{transform:rotate(15deg)}}
 #santaN{position:absolute;left:-6px;top:-10px;background:var(--papel);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 10px;font:800 16px/1.5 "Baloo 2",Nunito,sans-serif;white-space:nowrap}
 .regalo{position:fixed;left:0;top:0;width:44px;height:44px;z-index:49;pointer-events:none}
+.cejas{display:none}#santa.enojado .cejas{display:inline}
 </style>
 </head>
 <body>
@@ -369,7 +370,7 @@ function responder(v,tiempo){
   S.ans=a;S.res[S.pos]=ok;
   pintar("accion");
   efectos(a);
-  if(ok&&window.santa)window.santa(S);
+  if(window.santa)window.santa(S,!ok);
 }
 function siguiente(){
   if(!S.ans)return;
@@ -576,7 +577,7 @@ window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.ho
 <circle cx="60" cy="46" r="26" fill="#ffd9b3"/>
 <path d="M30 52Q34 86 60 90T90 52Q78 62 60 62T30 52Z" fill="#fff"/>
 <path d="M32 36Q60 4 88 36Q60 26 32 36Z" fill="#e5383b"/><rect x="30" y="32" width="60" height="12" rx="6" fill="#fff"/><circle cx="92" cy="14" r="8" fill="#fff"/>
-<circle cx="50" cy="48" r="3" fill="#1b1530"/><circle cx="70" cy="48" r="3" fill="#1b1530"/><circle cx="60" cy="56" r="5" fill="#ff8a8a"/>
+<circle cx="50" cy="48" r="3" fill="#1b1530"/><circle cx="70" cy="48" r="3" fill="#1b1530"/><circle cx="60" cy="56" r="5" fill="#ff8a8a"/><path class="cejas" d="M42 39L56 45M78 39L64 45" fill="none" stroke-width="4" stroke-linecap="round"/>
 <g class="brazo"><path d="M84 74Q106 70 108 52" fill="none" stroke="#e5383b" stroke-width="16" stroke-linecap="round"/><circle cx="108" cy="50" r="9" fill="#fff"/></g>
 </g></svg></div>
 <script>
@@ -586,11 +587,12 @@ const COL=[["#ff6b35","#ffd23f"],["#2f5bff","#fff"],["#12b76a","#e5383b"],["#e53
 let ref=null,n=0,t=0;
 function caja(){const c=COL[Math.floor(Math.random()*COL.length)];
 return '<svg viewBox="0 0 44 44"><g stroke="#1b1530" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="16" width="32" height="24" rx="3" fill="'+c[0]+'"/><rect x="3" y="11" width="38" height="9" rx="3" fill="'+c[0]+'"/><rect x="19" y="11" width="6" height="29" fill="'+c[1]+'"/><path d="M22 11C14 0 8 6 14 10ZM22 11C30 0 36 6 30 10Z" fill="'+c[1]+'"/></g></svg>'}
-function tira(){
+function carbon(){return '<svg viewBox="0 0 44 44"><g stroke="#1b1530" stroke-width="2.5" stroke-linejoin="round"><polygon points="7,30 11,15 22,8 35,12 39,26 30,38 15,39" fill="#2b2b33"/><polygon points="15,17 22,12 28,18 20,22" fill="#5a5a70" stroke="none"/></g></svg>'}
+function tira(mal){
 const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;
 const x0=r.left+r.width*.85,y0=r.top+r.height*.35;
 const x1=W*(.15+Math.random()*.55),y1=H*(.55+Math.random()*.3);
-const g=document.createElement("div");g.className="regalo";g.innerHTML=caja();document.body.appendChild(g);
+const g=document.createElement("div");g.className="regalo";g.innerHTML=mal?carbon():caja();document.body.appendChild(g);
 const hi=Math.min(y0,y1)-H*.25-Math.random()*60;
 const f=k=>({transform:"translate("+(x0+(x1-x0)*k-22)+"px,"+(k<.5?y0+(hi-y0)*(k*2)*(2-k*2)-22:hi+(y1-hi)*Math.pow((k-.5)*2,2)-22)+"px) rotate("+(k*540)+"deg) scale("+(.6+k*.5)+")"});
 const kf=[0,.15,.3,.45,.6,.75,.9,1].map(f);
@@ -598,17 +600,19 @@ const a=g.animate(kf,{duration:1000,easing:"linear",fill:"forwards"});
 a.onfinish=()=>{
 const b=g.animate([{transform:kf[7].transform,opacity:1},{transform:kf[7].transform.replace(/scale\([^)]*\)/,"scale(1.5)"),opacity:1,offset:.3},{transform:kf[7].transform.replace(/scale\([^)]*\)/,"scale(.2)"),opacity:0}],{duration:700,fill:"forwards"});
 b.onfinish=()=>g.remove();
-pop(x1,y1)};
+pop(x1,y1,mal)};
 }
-function pop(x,y){for(let i=0;i<8;i++){const d=document.createElement("div"),an=i/8*6.283;
-d.className="regalo";d.style.cssText="width:10px;height:10px;border-radius:50%;background:"+["#ffd23f","#fff","#ff6b35","#2f5bff"][i%4]+";border:2px solid #1b1530";document.body.appendChild(d);
+function pop(x,y,mal){for(let i=0;i<8;i++){const d=document.createElement("div"),an=i/8*6.283;
+d.className="regalo";d.style.cssText="width:10px;height:10px;border-radius:50%;background:"+(mal?["#3a3a44","#8a8a99","#1b1530","#b5b5c0"]:["#ffd23f","#fff","#ff6b35","#2f5bff"])[i%4]+";border:2px solid #1b1530";document.body.appendChild(d);
 const q=d.animate([{transform:"translate("+x+"px,"+y+"px) scale(1)",opacity:1},{transform:"translate("+(x+Math.cos(an)*60)+"px,"+(y+Math.sin(an)*60)+"px) scale(.3)",opacity:0}],{duration:600,easing:"ease-out",fill:"forwards"});q.onfinish=()=>d.remove()}}
-window.santa=function(S){
+window.santa=function(S,mal){
 if(!S)return;
 if(S!==ref){ref=S;n=0}
-const k=S.streak>=3?2:1;n+=k;num.textContent="🎁 "+n;
+const k=mal?1:(S.streak>=3?2:1);
+if(!mal){n+=k;num.textContent="🎁 "+n}
+el.classList.toggle("enojado",!!mal);
 el.classList.remove("sale");void el.offsetWidth;el.classList.add("sale");
-for(let i=0;i<k;i++)setTimeout(tira,200+i*350);
+for(let i=0;i<k;i++)setTimeout(()=>tira(mal),200+i*350);
 clearTimeout(t);t=setTimeout(()=>el.classList.remove("sale"),2200);
 };
 })();
