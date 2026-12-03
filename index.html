@@ -19,7 +19,7 @@
 html,body{background:var(--papel)}
 body{margin:0;color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 button{font:inherit;color:inherit}
-.escena{background:var(--sol) radial-gradient(circle,var(--sol2) 1.6px,transparent 2.2px) 0 0/22px 22px;padding:22px max(16px,4vw) 46px}
+.escena{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='130' height='130'><g transform='translate(6 6)'><g fill='%23f2b705' stroke='%23dc9d00' stroke-width='2' stroke-linejoin='round'><path d='M30 14C16 14 8 24 8 34C8 42 12 47 17 50V58H43V50C48 47 52 42 52 34C52 24 44 14 30 14Z'/></g><g fill='%23ffd23f'><circle cx='21' cy='35' r='5.5'/><circle cx='39' cy='35' r='5.5'/><path d='M30 41L26.5 48H33.5Z'/></g><path d='M24 52V58M30 52V58M36 52V58' stroke='%23ffd23f' stroke-width='2.5'/></g><g transform='translate(78 72) rotate(14 30 36) scale(.85)'><g fill='%23f2b705' stroke='%23dc9d00' stroke-width='2' stroke-linejoin='round'><path d='M30 14C16 14 8 24 8 34C8 42 12 47 17 50V58H43V50C48 47 52 42 52 34C52 24 44 14 30 14Z'/></g><g fill='%23ffd23f'><circle cx='21' cy='35' r='5.5'/><circle cx='39' cy='35' r='5.5'/><path d='M30 41L26.5 48H33.5Z'/></g><path d='M24 52V58M30 52V58M36 52V58' stroke='%23ffd23f' stroke-width='2.5'/></g></svg>") 0 0/130px 130px,var(--sol) radial-gradient(circle,var(--sol2) 1.6px,transparent 2.2px) 0 0/22px 22px;padding:22px max(16px,4vw) 46px}
 .barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;max-width:1180px;margin:0 auto 14px}
 h1{font:800 clamp(36px,5.4vw,56px)/1 "Baloo 2",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
 .marc{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative}
@@ -159,6 +159,15 @@ button:focus-visible{outline:4px solid var(--ea);outline-offset:3px}
 @media(max-width:560px){.op kbd{display:none}.op[data-v="both"] .et{padding:0 7px;font-size:18px}.op{font-size:20px;min-height:60px;padding:8px 4px}.ops{gap:10px}.masc svg{max-width:120px}.globo{display:none}.pill{padding:2px 12px}.pill b{font-size:22px}.vidas svg{width:24px;height:22px}.tarjeta{min-height:0}.acc .btn{flex:1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.escena{background:#fff}.masc,.marc,.pista{display:none}.ring{display:block}.regla,.tarjeta{break-inside:avoid;box-shadow:none}}
+
+/* SANTA: aparece abajo a la derecha y lanza regalos con cada acierto */
+#santa{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:0;width:clamp(96px,16vw,150px);z-index:50;pointer-events:none;transform:translateY(110%);transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+#santa.sale{transform:translateY(0)}
+#santa.sale .brazo{animation:lanza .5s ease-out}
+.brazo{transform-origin:84px 78px}
+@keyframes lanza{0%{transform:rotate(0)}35%{transform:rotate(-55deg)}100%{transform:rotate(15deg)}}
+#santaN{position:absolute;left:-6px;top:-10px;background:var(--papel);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:0 10px;font:800 16px/1.5 "Baloo 2",Nunito,sans-serif;white-space:nowrap}
+.regalo{position:fixed;left:0;top:0;width:44px;height:44px;z-index:49;pointer-events:none}
 </style>
 </head>
 <body>
@@ -360,6 +369,7 @@ function responder(v,tiempo){
   S.ans=a;S.res[S.pos]=ok;
   pintar("accion");
   efectos(a);
+  if(ok&&window.santa)window.santa(S);
 }
 function siguiente(){
   if(!S.ans)return;
@@ -557,6 +567,51 @@ function start(d){
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
+</script>
+<div id="santa" aria-hidden="true">
+<div id="santaN">🎁 0</div>
+<svg viewBox="0 0 120 140" width="100%"><g stroke="#1b1530" stroke-width="3" stroke-linejoin="round">
+<path d="M22 140V92Q22 66 60 66T98 92V140Z" fill="#e5383b"/>
+<rect x="22" y="104" width="76" height="12" fill="#1b1530"/><rect x="52" y="102" width="16" height="16" rx="2" fill="#ffd23f"/>
+<circle cx="60" cy="46" r="26" fill="#ffd9b3"/>
+<path d="M30 52Q34 86 60 90T90 52Q78 62 60 62T30 52Z" fill="#fff"/>
+<path d="M32 36Q60 4 88 36Q60 26 32 36Z" fill="#e5383b"/><rect x="30" y="32" width="60" height="12" rx="6" fill="#fff"/><circle cx="92" cy="14" r="8" fill="#fff"/>
+<circle cx="50" cy="48" r="3" fill="#1b1530"/><circle cx="70" cy="48" r="3" fill="#1b1530"/><circle cx="60" cy="56" r="5" fill="#ff8a8a"/>
+<g class="brazo"><path d="M84 74Q106 70 108 52" fill="none" stroke="#e5383b" stroke-width="16" stroke-linecap="round"/><circle cx="108" cy="50" r="9" fill="#fff"/></g>
+</g></svg></div>
+<script>
+(function(){
+const el=document.getElementById("santa"),num=document.getElementById("santaN");
+const COL=[["#ff6b35","#ffd23f"],["#2f5bff","#fff"],["#12b76a","#e5383b"],["#e5383b","#ffd23f"],["#9b5cff","#fff"]];
+let ref=null,n=0,t=0;
+function caja(){const c=COL[Math.floor(Math.random()*COL.length)];
+return '<svg viewBox="0 0 44 44"><g stroke="#1b1530" stroke-width="2.5" stroke-linejoin="round"><rect x="6" y="16" width="32" height="24" rx="3" fill="'+c[0]+'"/><rect x="3" y="11" width="38" height="9" rx="3" fill="'+c[0]+'"/><rect x="19" y="11" width="6" height="29" fill="'+c[1]+'"/><path d="M22 11C14 0 8 6 14 10ZM22 11C30 0 36 6 30 10Z" fill="'+c[1]+'"/></g></svg>'}
+function tira(){
+const r=el.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+const x0=r.left+r.width*.85,y0=r.top+r.height*.35;
+const x1=W*(.15+Math.random()*.55),y1=H*(.55+Math.random()*.3);
+const g=document.createElement("div");g.className="regalo";g.innerHTML=caja();document.body.appendChild(g);
+const hi=Math.min(y0,y1)-H*.25-Math.random()*60;
+const f=k=>({transform:"translate("+(x0+(x1-x0)*k-22)+"px,"+(k<.5?y0+(hi-y0)*(k*2)*(2-k*2)-22:hi+(y1-hi)*Math.pow((k-.5)*2,2)-22)+"px) rotate("+(k*540)+"deg) scale("+(.6+k*.5)+")"});
+const kf=[0,.15,.3,.45,.6,.75,.9,1].map(f);
+const a=g.animate(kf,{duration:1000,easing:"linear",fill:"forwards"});
+a.onfinish=()=>{
+const b=g.animate([{transform:kf[7].transform,opacity:1},{transform:kf[7].transform.replace(/scale\([^)]*\)/,"scale(1.5)"),opacity:1,offset:.3},{transform:kf[7].transform.replace(/scale\([^)]*\)/,"scale(.2)"),opacity:0}],{duration:700,fill:"forwards"});
+b.onfinish=()=>g.remove();
+pop(x1,y1)};
+}
+function pop(x,y){for(let i=0;i<8;i++){const d=document.createElement("div"),an=i/8*6.283;
+d.className="regalo";d.style.cssText="width:10px;height:10px;border-radius:50%;background:"+["#ffd23f","#fff","#ff6b35","#2f5bff"][i%4]+";border:2px solid #1b1530";document.body.appendChild(d);
+const q=d.animate([{transform:"translate("+x+"px,"+y+"px) scale(1)",opacity:1},{transform:"translate("+(x+Math.cos(an)*60)+"px,"+(y+Math.sin(an)*60)+"px) scale(.3)",opacity:0}],{duration:600,easing:"ease-out",fill:"forwards"});q.onfinish=()=>d.remove()}}
+window.santa=function(S){
+if(!S)return;
+if(S!==ref){ref=S;n=0}
+const k=S.streak>=3?2:1;n+=k;num.textContent="🎁 "+n;
+el.classList.remove("sale");void el.offsetWidth;el.classList.add("sale");
+for(let i=0;i<k;i++)setTimeout(tira,200+i*350);
+clearTimeout(t);t=setTimeout(()=>el.classList.remove("sale"),2200);
+};
+})();
 </script>
 </body>
 </html>
